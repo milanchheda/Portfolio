@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Milan Chheda — Technology &amp; AI Leader</title>
+<meta name="description" content="Milan Chheda is a technology leader focused on AI strategy, building and scaling engineering teams, and taking AI products from idea to production." />
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #16181d;
+    --muted: #6b7280;
+    --faint: #9ca3af;
+    --line: #e8e9ec;
+    --accent: #2563eb;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101216;
+      --text: #eceef1;
+      --muted: #9aa2ae;
+      --faint: #6b7280;
+      --line: #23262c;
+      --accent: #6c9dff;
+    }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    font-size: 17px;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 680px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+
+  /* Nav */
+  nav { padding: 24px 0; }
+  .nav-inner { display: flex; justify-content: space-between; align-items: center; }
+  .nav-name { font-weight: 600; font-size: 0.95rem; letter-spacing: -0.01em; }
+  .nav-link {
+    font-size: 0.88rem; color: var(--muted);
+    transition: color 0.15s ease;
+  }
+  .nav-link:hover { color: var(--text); }
+
+  /* Hero */
+  header { padding: 64px 0 56px; }
+  h1 {
+    font-size: clamp(2rem, 6vw, 3rem);
+    font-weight: 700; letter-spacing: -0.035em; line-height: 1.15;
+    margin-bottom: 26px;
+  }
+  .hero-sub {
+    font-size: clamp(1.05rem, 2.4vw, 1.2rem);
+    color: var(--muted); margin-bottom: 32px; max-width: 560px;
+  }
+  .btn {
+    display: inline-block;
+    padding: 13px 26px; border-radius: 999px;
+    background: var(--text); color: var(--bg);
+    font-weight: 600; font-size: 0.93rem;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+  .btn:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  /* Sections */
+  section { padding: 48px 0; border-top: 1px solid var(--line); }
+  .label {
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--faint); margin-bottom: 20px;
+  }
+  section p { color: var(--muted); margin-bottom: 20px; }
+  section p:last-child { margin-bottom: 0; }
+  section p strong { color: var(--text); font-weight: 600; }
+
+  /* Focus areas */
+  .focus { display: grid; gap: 0; }
+  .focus-item {
+    padding: 22px 0; border-bottom: 1px solid var(--line);
+    display: grid; grid-template-columns: 200px 1fr; gap: 20px;
+  }
+  .focus-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .focus-item h3 { font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; }
+  .focus-item p { font-size: 0.97rem; margin: 0; }
+  @media (max-width: 600px) {
+    .focus-item { grid-template-columns: 1fr; gap: 6px; }
+  }
+
+  /* Principle */
+  .principle-quote {
+    font-size: clamp(1.25rem, 3.2vw, 1.6rem);
+    font-weight: 600; letter-spacing: -0.02em; line-height: 1.45;
+    color: var(--text); max-width: 600px;
+  }
+  .principle-quote span { color: var(--accent); }
+  .principle-note { margin-top: 20px; font-size: 1rem; }
+
+  /* Connect */
+  .connect p { max-width: 480px; }
+  .connect .btn { margin-top: 12px; }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 24px 0 36px;
+    font-size: 0.83rem; color: var(--faint);
+  }
+
+  /* Animations */
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  nav .nav-inner { animation: rise 0.6s ease-out both; }
+  header h1 { animation: rise 0.7s ease-out 0.05s both; }
+  header .hero-sub { animation: rise 0.7s ease-out 0.15s both; }
+  header .btn { animation: rise 0.7s ease-out 0.25s both; }
+
+  .reveal { opacity: 0; transform: translateY(20px); }
+  .reveal.visible {
+    opacity: 1; transform: translateY(0);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  }
+  .focus-item.visible { transition-delay: calc(var(--i, 0) * 90ms); }
+
+  .btn { will-change: transform; }
+  .nav-link { position: relative; }
+  .nav-link::after {
+    content: ""; position: absolute; left: 0; bottom: -3px;
+    width: 100%; height: 1px; background: var(--text);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.25s ease;
+  }
+  .nav-link:hover::after { transform: scaleX(1); }
+
+  .focus-item h3 { transition: color 0.2s ease; }
+  .focus-item:hover h3 { color: var(--accent); }
+
+  @media (prefers-reduced-motion: reduce) {
+    nav .nav-inner, header h1, header .hero-sub, header .btn { animation: none; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .btn, .nav-link::after { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="wrap">
+  <div class="nav-inner">
+    <span class="nav-name">Milan Chheda</span>
+    <a class="nav-link" href="https://www.linkedin.com/in/milanchheda/" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </div>
+</nav>
+
+<header class="wrap">
+  <h1>Technology leader.<br />I build teams that take AI to production.</h1>
+  <p class="hero-sub">
+    I lead AI strategy and execution — growing engineering and ML organizations,
+    turning ambiguous problems into clear roadmaps, and shipping products that
+    people rely on every day.
+  </p>
+  <a class="btn" href="https://www.linkedin.com/in/milanchheda/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+</header>
+
+<section class="wrap">
+  <div class="label">About</div>
+  <p>
+    Plenty of teams experiment with AI. Far fewer ship it. I've spent my career
+    closing that gap — <strong>taking AI products from early idea to systems in
+    production</strong>, used at scale, delivering outcomes a business can measure.
+  </p>
+  <p>
+    As an AI and ML leader, I own the full lifecycle: spotting the use cases worth
+    betting on, setting the technical direction, building the teams to execute, and
+    seeing solutions through deployment and beyond. I've grown small engineering
+    groups into large, multi-disciplinary AI organizations — and kept the culture
+    of craft and ownership intact while doing it.
+  </p>
+</section>
+
+<section class="wrap">
+  <div class="label">What I Do</div>
+  <div class="focus">
+    <div class="focus-item">
+      <h3>AI leadership &amp; strategy</h3>
+      <p>Setting the vision for where AI creates real value, and translating ambiguous business problems into roadmaps teams can actually execute.</p>
+    </div>
+    <div class="focus-item">
+      <h3>Building &amp; scaling teams</h3>
+      <p>Growing high-performance engineering and ML organizations — hiring for craft, developing people toward ownership, and protecting the conditions where deep technical work thrives.</p>
+    </div>
+    <div class="focus-item">
+      <h3>Developing AI products</h3>
+      <p>Driving generative AI capabilities from concept to production — secure, enterprise-grade systems designed to scale and built to last.</p>
+    </div>
+    <div class="focus-item">
+      <h3>Executive partnership</h3>
+      <p>Working alongside leaders across product, engineering, marketing, and customer teams to align AI investment with measurable business outcomes.</p>
+    </div>
+    <div class="focus-item">
+      <h3>Delivery with rigor</h3>
+      <p>Bringing discipline to AI delivery — removing blockers, compressing feedback loops, and shipping fast without trading away quality.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="label">How I Operate</div>
+  <p class="principle-quote">
+    The best technology leaders don't just set direction —
+    <span>they stay close to the work.</span>
+  </p>
+  <p class="principle-note">
+    I still code, experiment, and get into the details, because strategy without
+    ground-level execution is just theory. That connection between vision and
+    delivery is what I protect most in how I lead.
+  </p>
+</section>
+
+<section class="wrap connect">
+  <div class="label">Connect</div>
+  <p>
+    Always open to conversations on AI leadership, scaling teams,
+    and what it takes to build AI products that make it to production.
+  </p>
+  <a class="btn" href="https://www.linkedin.com/in/milanchheda/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Milan Chheda</div>
+</footer>
+
+<script>
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduced && "IntersectionObserver" in window) {
+    const targets = document.querySelectorAll("section, .focus-item");
+    document.querySelectorAll(".focus-item").forEach((el, i) => el.style.setProperty("--i", i));
+    targets.forEach(el => el.classList.add("reveal"));
+    const io = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          io.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    targets.forEach(el => io.observe(el));
+  }
+</script>
+
+</body>
+</html>
